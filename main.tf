@@ -41,6 +41,7 @@ resource "cloudflare_ruleset" "waf_ruleset" {
         for_each = contains(["skip"], rules.value.action) ? [1] : []
         content {
           products = lookup(rules.value, "products", [])
+          ruleset  = lookup(rules.value, "ruleset", null)
         }
       }
 

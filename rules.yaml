@@ -24,8 +24,7 @@ rules:
 - action: skip
   expression: (http.host eq "xq.040103.xyz" and http.request.uri.path in {"/api/auth/session" "/api/muse/capabilities"} and http.user_agent eq "Muse-Connector/1.0")
   name: Skip Muse API Managed Challenge
-  products:
-  - waf
+  ruleset: current
   
 # 第四優先級：挑戰海外流量（兜底策略）
 - action: managed_challenge
