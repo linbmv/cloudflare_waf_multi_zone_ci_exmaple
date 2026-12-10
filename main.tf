@@ -40,7 +40,7 @@ resource "cloudflare_ruleset" "waf_ruleset" {
       dynamic "action_parameters" {
         for_each = contains(["skip"], rules.value.action) ? [1] : []
         content {
-          products = lookup(rules.value, "products", [])
+          products = lookup(rules.value, "products", null)
           ruleset  = lookup(rules.value, "ruleset", null)
         }
       }
